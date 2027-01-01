@@ -1,7 +1,65 @@
 [
-  {"case":"baseline","response":{"id":1,"name":"Sam","status":"active"},"error":null},
-  {"case":"extra field","response":{"id":1,"name":"Sam","status":"active","age":25},"error":null},
-  {"case":"changed type","response":{"id":"1","name":"Sam","status":"active"},"error":"expected integer id"},
-  {"case":"removed name","response":{"id":1,"status":"active"},"error":"expected string name"},
-  {"case":"new status","response":{"id":1,"name":"Sam","status":"verified"},"error":"'verified' is not a valid Status"}
+  {
+    "case": "baseline",
+    "response": {
+      "id": 1,
+      "name": "Sam",
+      "status": "active"
+    },
+    "error": null
+  },
+  {
+    "case": "extra field",
+    "response": {
+      "id": 1,
+      "name": "Sam",
+      "status": "active",
+      "age": 25
+    },
+    "error": null
+  },
+  {
+    "case": "changed type",
+    "response": {
+      "id": "1",
+      "name": "Sam",
+      "status": "active"
+    },
+    "error": "expected integer id"
+  },
+  {
+    "case": "removed name",
+    "response": {
+      "id": 1,
+      "status": "active"
+    },
+    "error": "expected string name"
+  },
+  {
+    "case": "new status",
+    "response": {
+      "id": 1,
+      "name": "Sam",
+      "status": "verified"
+    },
+    "error": "'verified' is not a valid Status"
+  },
+  {
+    "case": "null id",
+    "response": {
+      "id": null,
+      "name": "Sam",
+      "status": "active"
+    },
+    "error": "expected integer id"
+  },
+  {
+    "case": "boolean id",
+    "response": {
+      "id": true,
+      "name": "Sam",
+      "status": "active"
+    },
+    "error": "expected integer id"
+  }
 ]
