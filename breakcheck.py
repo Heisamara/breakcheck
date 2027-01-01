@@ -1,6 +1,7 @@
 """Replay JSON responses against a strict example client."""
 import argparse
 import json
+import sys
 from enum import Enum
 from pathlib import Path
 
@@ -30,10 +31,14 @@ def replay(response, client=read_user):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("response", type=Path)
+    parser.add_argument("response", help="path to a JSON response or - for stdin")
     args = parser.parse_args()
     try:
-        result = replay(json.loads(args.response.read_text(encoding="utf-8")))
+        if args.response == "-":
+            content = sys.stdin.buffer.read().decode("utf-8")
+        else:
+            content = Path(args.response).read_text(encoding="utf-8")
+        result = replay(json.loads(content))
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print("FAIL " + result if result else "PASS")

@@ -18,6 +18,12 @@ python3 breakcheck.py response.json
 
 Expect `FAIL 'verified' is not a valid Status`. Change verified to active and rerun for PASS. Exit codes are 0 for accepted, 1 for rejected and 2 for input errors.
 
+Use `-` to read one JSON response from standard input. This example prints `PASS`.
+
+```sh
+echo '{"id":1,"name":"Sam","status":"active"}' | python3 breakcheck.py -
+```
+
 The verdict applies to this example decoder only. OpenAPI comparison and generated SDK adapters are planned.
 
 ## Make a first contribution
