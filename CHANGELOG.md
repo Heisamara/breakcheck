@@ -19,3 +19,7 @@
 | Malformed JSON or missing file | 2 | Diagnostic on stderr only |
 
 The CLI behavior is unchanged.
+
+### User ID validation
+
+- [@nikexiaobai](https://github.com/nikexiaobai) added two cases in [PR #3](https://github.com/Heisamara/breakcheck/pull/3), bringing the shared suite to seven. Both `null` and `true` must produce `expected integer id`. The boolean case guards against accidentally accepting `true` as an integer in Python.
