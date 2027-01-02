@@ -61,5 +61,16 @@
       "status": "active"
     },
     "error": "expected integer id"
+  },
+  {
+    "case": "user wrapped in array",
+    "response": [
+      {
+        "id": 1,
+        "name": "Sam",
+        "status": "active"
+      }
+    ],
+    "error": "expected a user object"
   }
 ]
