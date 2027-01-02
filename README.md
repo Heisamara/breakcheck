@@ -18,6 +18,32 @@ python3 breakcheck.py response.json
 
 Expect `FAIL 'verified' is not a valid Status`. Change verified to active and rerun for PASS. Exit codes are 0 for accepted, 1 for rejected and 2 for input errors.
 
+### Windows (PowerShell)
+
+Avoid the shell redirect above: PowerShell would write `response.json` with a different encoding. Write the synthetic JSON as UTF-8 without a BOM instead:
+
+```powershell
+$json = '{"id":1,"name":"Sam","status":"verified"}'
+[System.IO.File]::WriteAllText("response.json", $json, (New-Object System.Text.UTF8Encoding $false))
+python breakcheck.py response.json
+$LASTEXITCODE
+```
+
+Expect `FAIL 'verified' is not a valid Status`, and `$LASTEXITCODE` printed as `1`.
+
+Now change `verified` to `active` and rerun:
+
+```powershell
+$json = '{"id":1,"name":"Sam","status":"active"}'
+[System.IO.File]::WriteAllText("response.json", $json, (New-Object System.Text.UTF8Encoding $false))
+python breakcheck.py response.json
+$LASTEXITCODE
+```
+
+Expect `PASS`, and `$LASTEXITCODE` printed as `0`.
+
+On Windows the interpreter command is usually `python` (or `py -3`) rather than `python3`.
+
 Use `-` to read one JSON response from standard input. This example prints `PASS`.
 
 ```sh
