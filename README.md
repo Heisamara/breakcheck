@@ -20,12 +20,13 @@ Expect `FAIL 'verified' is not a valid Status`. Change verified to active and re
 
 ### Windows (PowerShell)
 
-Avoid the shell redirect above: PowerShell would write `response.json` with a different encoding. Write the synthetic JSON as UTF-8 without a BOM instead:
+Windows PowerShell 5.1 writes redirected output as UTF-16LE by default. Use the full path so PowerShell and Python read and write the same UTF-8 file without a BOM.
 
 ```powershell
 $json = '{"id":1,"name":"Sam","status":"verified"}'
-[System.IO.File]::WriteAllText("response.json", $json, (New-Object System.Text.UTF8Encoding $false))
-python breakcheck.py response.json
+$path = Join-Path $PWD.Path 'response.json'
+[System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding $false))
+python breakcheck.py "$path"
 $LASTEXITCODE
 ```
 
@@ -35,8 +36,9 @@ Now change `verified` to `active` and rerun:
 
 ```powershell
 $json = '{"id":1,"name":"Sam","status":"active"}'
-[System.IO.File]::WriteAllText("response.json", $json, (New-Object System.Text.UTF8Encoding $false))
-python breakcheck.py response.json
+$path = Join-Path $PWD.Path 'response.json'
+[System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding $false))
+python breakcheck.py "$path"
 $LASTEXITCODE
 ```
 
